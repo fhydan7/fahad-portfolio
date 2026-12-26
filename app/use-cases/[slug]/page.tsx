@@ -12,7 +12,7 @@ export default async function UseCaseDetail({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 24px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
         <span className="card-tag">{u.industry}</span>
         <h1 style={{ fontSize: 28, marginTop: 12, maxWidth: 760 }}>{u.title}</h1>
         <div className="card" style={{ marginTop: 16, maxWidth: 760, background: "var(--surface-2)" }}>
@@ -25,7 +25,7 @@ export default async function UseCaseDetail({ params }: { params: Promise<{ slug
         <p style={{ fontSize: 14, color: "var(--text-dim)", marginTop: 16, maxWidth: 720 }}>{u.saudiContext}</p>
       </div>
 
-      <section className="wrap" style={{ padding: "40px 0 90px", display: "grid", gap: 32, maxWidth: 780 }}>
+      <section className="wrap" style={{ paddingTop: 40, paddingBottom: 90, display: "grid", gap: 32, maxWidth: 780 }}>
         <PerspectiveBlock title="Strategic Perspective" accent>
           <Row label="Strategic Priority" value={u.strategic.priority} />
           <Row label="Objective" value={u.strategic.objective} />

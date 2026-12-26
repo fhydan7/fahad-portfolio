@@ -31,28 +31,28 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section style={{ padding: "72px 0 56px", borderBottom: "1px solid var(--border)", background: "var(--surface)" }}>
+      <section className="hero">
         <div className="wrap" style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
-            <span className="badge-open">Open to new opportunities</span>
-            <h1 style={{ fontSize: 46, marginTop: 20, letterSpacing: "-0.02em", maxWidth: 640 }}>
-              I turn complex data into decisions leaders act on.
+            <span className="badge-open rise">Open to new opportunities</span>
+            <h1 className="hero-title rise">
+              I turn complex data into <span className="hl">decisions</span> leaders act on.
             </h1>
-            <p className="lede" style={{ marginTop: 20, fontSize: 17, maxWidth: 600 }}>
+            <p className="lede rise" style={{ marginTop: 20, fontSize: 17, maxWidth: 600 }}>
               Senior Data Analyst at {profile.org}, {profile.orgNote}, a healthcare group in Riyadh. I build Power BI dashboards, KPI frameworks and data pipelines that cut reporting time by 30% and data errors by 40%.
             </p>
-            <div style={{ display: "flex", gap: 12, marginTop: 30, flexWrap: "wrap" }}>
+            <div className="rise" style={{ display: "flex", gap: 12, marginTop: 30, flexWrap: "wrap" }}>
               <a href={profile.contact.cv} download className="btn btn-primary">Download CV</a>
               <a href={`mailto:${profile.contact.email}?subject=Opportunity%20for%20Fahad%20Dahish`} className="btn btn-ghost">Email me</a>
               <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">LinkedIn</a>
             </div>
-            <div style={{ display: "flex", gap: 8, marginTop: 28, flexWrap: "wrap" }}>
+            <div className="rise" style={{ display: "flex", gap: 8, marginTop: 28, flexWrap: "wrap" }}>
               {["Power BI", "SQL", "R", "Advanced Excel", "KPI Design", "Healthcare Analytics"].map((t) => <span key={t} className="tag">{t}</span>)}
             </div>
           </div>
-          <div className="card" style={{ padding: 28, gap: 22 }}>
+          <div className="card rise" style={{ padding: 28, gap: 22 }}>
             <div style={{ fontSize: 12, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Results at a glance</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+            <div className="stat-grid">
               {[["30%", "faster reporting"], ["40%", "fewer data errors"], ["20%", "higher efficiency"], ["12", "projects delivered"]].map(([n, l]) => (
                 <div key={l}><div className="stat-num">{n}</div><div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 6 }}>{l}</div></div>
               ))}
@@ -80,14 +80,14 @@ export default function Home() {
       </section>
 
       {/* HOW I CREATE VALUE */}
-      <section style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      <section>
         <div className="wrap section">
           <h2 className="section-title">How I create value</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 32, marginTop: 32 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, marginTop: 32 }}>
             {value.map((v) => (
-              <div key={v.n}>
-                <div className="mono" style={{ fontSize: 13, color: "var(--accent)" }}>{v.n}</div>
-                <h3 style={{ fontSize: 20, margin: "8px 0" }}>{v.title}</h3>
+              <div key={v.n} className="card" style={{ gap: 0 }}>
+                <div className="num-tile">{v.n}</div>
+                <h3 style={{ fontSize: 20, margin: "18px 0 8px" }}>{v.title}</h3>
                 <p style={{ fontSize: 14.5, color: "var(--text-dim)" }}>{v.desc}</p>
               </div>
             ))}
@@ -117,12 +117,12 @@ export default function Home() {
       </section>
 
       {/* SKILLS */}
-      <section style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      <section>
         <div className="wrap section">
           <h2 className="section-title">Skills</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 28, marginTop: 28 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18, marginTop: 28 }}>
             {skills.map((g) => (
-              <div key={g.group}>
+              <div key={g.group} className="card" style={{ gap: 0 }}>
                 <div style={{ fontSize: 12, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>{g.group}</div>
                 <ul style={{ listStyle: "none", display: "grid", gap: 8, fontSize: 14.5 }}>
                   {g.items.map((i) => <li key={i}>{i}</li>)}
@@ -172,7 +172,7 @@ export default function Home() {
       </section>
 
       {/* PROJECTS + EDUCATION */}
-      <section style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+      <section>
         <div className="wrap section" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48 }}>
           <div>
             <h2 className="section-title" style={{ marginBottom: 20 }}>Education</h2>
@@ -206,14 +206,14 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="wrap" style={{ padding: "72px 0 90px" }}>
-        <div className="card" style={{ padding: 44, alignItems: "center", textAlign: "center", gap: 16, background: "var(--accent)", borderColor: "var(--accent)", color: "var(--on-accent)" }}>
-          <h2 style={{ fontSize: 30, maxWidth: 620, color: "var(--on-accent)" }}>Looking for an analyst who ties data to business results?</h2>
+      <section className="wrap" style={{ paddingTop: 72, paddingBottom: 90 }}>
+        <div className="card cta-card">
+          <h2 style={{ fontSize: 30, maxWidth: 620 }}>Looking for an analyst who ties data to business results?</h2>
           <p style={{ maxWidth: 520, opacity: 0.9 }}>I&apos;m open to Senior Data Analyst, Business Intelligence and Strategy &amp; Performance roles. Let&apos;s talk.</p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
-            <a href={`mailto:${profile.contact.email}?subject=Opportunity%20for%20Fahad%20Dahish`} className="btn" style={{ background: "var(--on-accent)", color: "var(--accent)" }}>Email me</a>
-            <a href={profile.contact.cv} download className="btn" style={{ border: "1px solid var(--on-accent)", color: "var(--on-accent)" }}>Download CV</a>
-            <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn" style={{ border: "1px solid var(--on-accent)", color: "var(--on-accent)" }}>LinkedIn</a>
+            <a href={`mailto:${profile.contact.email}?subject=Opportunity%20for%20Fahad%20Dahish`} className="btn btn-primary">Email me</a>
+            <a href={profile.contact.cv} download className="btn btn-ghost">Download CV</a>
+            <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">LinkedIn</a>
           </div>
         </div>
       </section>

@@ -23,7 +23,7 @@ export default function KpiLibraryPage() {
 
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 24px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">KPI Library</div>
         <h1 style={{ fontSize: 32 }}>KPIs, one shared structure</h1>
         <p className="lede" style={{ marginTop: 10 }}>
@@ -31,17 +31,17 @@ export default function KpiLibraryPage() {
         </p>
       </div>
 
-      <section className="wrap" style={{ padding: "24px 0 16px", display: "flex", gap: 10, flexWrap: "wrap" }}>
+      <section className="wrap" style={{ paddingTop: 24, paddingBottom: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
         <input
           placeholder="Search KPI name, ID, or definition…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          style={{ flex: "1 1 240px", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 3, color: "var(--text)", fontSize: 13, padding: "9px 12px" }}
+          style={{ flex: "1 1 240px", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, color: "var(--text)", fontSize: 13, padding: "9px 12px" }}
         />
-        <select value={lob} onChange={(e) => setLob(e.target.value)} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 3, color: "var(--text)", fontSize: 13, padding: "9px 12px" }}>
+        <select value={lob} onChange={(e) => setLob(e.target.value)} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, color: "var(--text)", fontSize: 13, padding: "9px 12px" }}>
           {lobs.map((l) => <option key={l} value={l}>{l === ALL ? "All Business Lines" : l}</option>)}
         </select>
-        <select value={perspective} onChange={(e) => setPerspective(e.target.value)} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 3, color: "var(--text)", fontSize: 13, padding: "9px 12px" }}>
+        <select value={perspective} onChange={(e) => setPerspective(e.target.value)} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, color: "var(--text)", fontSize: 13, padding: "9px 12px" }}>
           {perspectives.map((p) => <option key={p} value={p}>{p === ALL ? "All BSC Perspectives" : p}</option>)}
         </select>
       </section>
@@ -79,7 +79,7 @@ export default function KpiLibraryPage() {
           onClick={() => setSelected(null)}
           style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", justifyContent: "flex-end" }}
         >
-          <div onClick={(e) => e.stopPropagation()} style={{ width: 440, maxWidth: "90vw", height: "100%", background: "var(--surface)", borderLeft: "1px solid var(--border)", padding: 28, overflowY: "auto" }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ width: 440, maxWidth: "90vw", height: "100%", background: "var(--solid)", borderLeft: "1px solid var(--border)", padding: 28, overflowY: "auto" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
               <div>
                 <div className="mono" style={{ fontSize: 12, color: "var(--text-faint)" }}>{selected.id}</div>
@@ -112,7 +112,7 @@ function Field({ label, value, mono, custom }: { label: string; value: string; m
   return (
     <div>
       <div style={{ fontSize: 11, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>{label}</div>
-      {custom ?? <div style={{ fontSize: 13.5, color: "var(--text-dim)", fontFamily: mono ? "var(--font-plex-mono)" : undefined }}>{value}</div>}
+      {custom ?? <div style={{ fontSize: 13.5, color: "var(--text-dim)", fontFamily: mono ? "var(--font-code)" : undefined }}>{value}</div>}
     </div>
   );
 }

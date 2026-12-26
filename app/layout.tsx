@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Alexandria, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { Motion } from "@/components/layout/Motion";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", weight: ["400", "500", "600"] });
-const plexSans = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-plex-sans", weight: ["400", "500", "600"] });
+const alexandria = Alexandria({ subsets: ["latin"], variable: "--font-alexandria" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-plex-mono", weight: ["400", "500"] });
+
+const themeScript = `try{if(localStorage.getItem("theme-choice")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fahad-portfolio-roan.vercel.app"),
@@ -32,11 +34,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`dark ${alexandria.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Apply a saved light-mode choice before first paint, so the page never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <Motion />
         <ThemeProvider>
           <Nav />
-          <main style={{ paddingTop: 64 }}>{children}</main>
+          <main style={{ paddingTop: "var(--nav-h)" }}>{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

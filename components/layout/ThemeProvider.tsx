@@ -1,25 +1,24 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
-const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: "light", toggle: () => {} });
+const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: "dark", toggle: () => {} });
+
+// The <html> class is the source of truth; layout.tsx sets it before first paint.
+const listeners = new Set<() => void>();
+const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
+const read = (): Theme => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+
+function toggle() {
+  const next: Theme = read() === "dark" ? "light" : "dark";
+  document.documentElement.classList.toggle("dark", next === "dark");
+  try { window.localStorage.setItem("theme-choice", next); } catch { /* storage unavailable */ }
+  listeners.forEach((fn) => fn());
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
-    return (window.localStorage.getItem("theme") as Theme | null) ?? "light";
-  });
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  const theme = useSyncExternalStore<Theme>(subscribe, read, () => "dark");
+  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

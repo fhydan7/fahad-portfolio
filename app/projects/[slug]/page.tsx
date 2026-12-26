@@ -26,7 +26,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 24px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
         <span className="card-tag">{project.category}</span>
         <h1 style={{ fontSize: 30, marginTop: 12 }}>{project.title}</h1>
         <p className="lede" style={{ marginTop: 10 }}>{project.summary}</p>
@@ -34,7 +34,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           {project.technology.map((t) => <span key={t} className="tag">{t}</span>)}
         </div>
       </div>
-      <section className="wrap" style={{ padding: "40px 0 90px", display: "grid", gap: 28, maxWidth: 760 }}>
+      <section className="wrap" style={{ paddingTop: 40, paddingBottom: 90, display: "grid", gap: 28, maxWidth: 760 }}>
         {rows.filter(([, v]) => !v.startsWith("—")).map(([label, val]) => (
           <div key={label}>
             <div style={{ fontSize: 12, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>{label}</div>

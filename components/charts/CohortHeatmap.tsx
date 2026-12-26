@@ -1,8 +1,8 @@
 function cellColor(pct: number) {
   if (isNaN(pct)) return "transparent";
   const clamped = Math.max(0, Math.min(100, pct));
-  const alpha = 0.12 + (clamped / 100) * 0.55;
-  return `rgba(74, 155, 142, ${alpha})`; // uses --pos hue
+  const alpha = 0.12 + (clamped / 100) * 0.45;
+  return `rgba(97, 85, 245, ${alpha})`;
 }
 
 export function CohortHeatmap({ matrix }: { matrix: Record<string, string | number>[] }) {
@@ -30,7 +30,7 @@ export function CohortHeatmap({ matrix }: { matrix: Record<string, string | numb
                 {months.map((m) => {
                   const val = row[`m${m}`] as number;
                   return (
-                    <td key={m} style={{ background: cellColor(val), color: "var(--text)", fontFamily: "var(--font-plex-mono)" }}>
+                    <td key={m} style={{ background: cellColor(val), color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>
                       {isNaN(val) ? "—" : `${val.toFixed(0)}%`}
                     </td>
                   );

@@ -33,14 +33,10 @@ export function Nav() {
 
   return (
     <header
-      style={{
-        position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-        background: "color-mix(in srgb, var(--bg) 94%, transparent)",
-        backdropFilter: "blur(8px)", borderBottom: "1px solid var(--border)",
-      }}
+      className="site-header"
     >
-      <div className="wrap site-nav-bar">
-        <Link href="/" className="serif site-brand" onClick={() => setOpen(false)}>
+      <div className="site-nav-bar">
+        <Link href="/" className="site-brand" onClick={() => setOpen(false)}>
           Fahad Dahish <span style={{ color: "var(--accent)" }}>·</span>
         </Link>
         <nav className="site-nav-desktop">
@@ -51,10 +47,8 @@ export function Nav() {
               <Link
                 key={item.href}
                 href={href}
-                style={{
-                  fontSize: 13.5, color: active ? "var(--text)" : "var(--text-dim)",
-                  borderBottom: active ? "2px solid var(--accent)" : "2px solid transparent", paddingBottom: 4,
-                }}
+                className={active ? "active" : ""}
+                aria-current={active ? "page" : undefined}
               >
                 {item.label}
               </Link>

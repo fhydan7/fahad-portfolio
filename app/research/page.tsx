@@ -5,11 +5,11 @@ export const metadata = { title: "Research" };
 export default function ResearchPage() {
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 32px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Research</div>
         <h1 style={{ fontSize: 34 }}>Applied AI in Business Intelligence</h1>
       </div>
-      <section className="wrap" style={{ padding: "48px 0 90px", display: "grid", gap: 24 }}>
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 90, display: "grid", gap: 24 }}>
         {research.map((r, i) => (
           <div key={i} className="card" style={{ gap: 14, maxWidth: 700 }}>
             <div className="card-tag">{r.status}</div>

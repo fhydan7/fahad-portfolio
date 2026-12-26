@@ -12,7 +12,7 @@ export default function StrategyPage() {
   const d = executiveStrategyData(defaultFilters);
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 32px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Strategy Command Center</div>
         <h1 style={{ fontSize: 34 }}>From vision to management action</h1>
         <p className="lede" style={{ marginTop: 12 }}>
@@ -20,7 +20,7 @@ export default function StrategyPage() {
         </p>
       </div>
 
-      <section className="wrap" style={{ padding: "40px 0" }}>
+      <section className="wrap" style={{ paddingTop: 40, paddingBottom: 40 }}>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
           {flow.map((f, i) => (
             <div key={f} style={{ display: "flex", alignItems: "center", gap: 6 }}>

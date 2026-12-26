@@ -7,12 +7,12 @@ export const metadata = { title: "For Recruiters" };
 export default function RecruiterPage() {
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 24px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">For Recruiters &amp; Hiring Managers</div>
         <h1 style={{ fontSize: 32 }}>{profile.role} — Data, Strategy &amp; Performance Management</h1>
         <p className="lede" style={{ marginTop: 14 }}>{profile.subhead}</p>
       </div>
-      <section className="wrap" style={{ padding: "40px 0 90px", display: "grid", gridTemplateColumns: "2fr 1fr", gap: 48, alignItems: "start" }}>
+      <section className="wrap" style={{ paddingTop: 40, paddingBottom: 90, display: "grid", gridTemplateColumns: "2fr 1fr", gap: 48, alignItems: "start" }}>
         <div>
           <h2 style={{ fontSize: 20, marginBottom: 16 }}>Why Hire Me</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16, marginBottom: 40 }}>

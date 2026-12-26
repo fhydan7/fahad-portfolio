@@ -5,11 +5,11 @@ export const metadata = { title: "About Me" };
 export default function AboutPage() {
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 32px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">About Me</div>
         <h1 style={{ fontSize: 34 }}>Connecting data, business, and strategy</h1>
       </div>
-      <section className="wrap" style={{ padding: "48px 0", display: "grid", gridTemplateColumns: "2fr 1fr", gap: 48, alignItems: "start" }}>
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 48, display: "grid", gridTemplateColumns: "2fr 1fr", gap: 48, alignItems: "start" }}>
         <div>
           <Block title="Professional Summary">
             <p>I work at the intersection of data analytics, business intelligence, and performance dashboard development — currently as {profile.role} at {profile.org} ({profile.orgNote}), based in {profile.location}.</p>

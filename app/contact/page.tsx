@@ -28,11 +28,11 @@ export default function ContactPage() {
 
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 32px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Contact</div>
         <h1 style={{ fontSize: 34 }}>Let&apos;s Discuss Data, Strategy, and Business Performance.</h1>
       </div>
-      <section className="wrap" style={{ padding: "48px 0 90px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48 }}>
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 90, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48 }}>
         <div>
           {sent ? (
             <div className="card"><p style={{ fontSize: 14 }}>Thanks — your message is captured locally in this demo. Wire this form to an email service or endpoint to receive it for real.</p></div>
@@ -68,7 +68,7 @@ export default function ContactPage() {
   );
 }
 
-const inputStyle: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 3, color: "var(--text)", fontSize: 13.5, padding: "10px 12px", fontFamily: "var(--font-plex-sans)" };
+const inputStyle: React.CSSProperties = { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, color: "var(--text)", fontSize: 13.5, padding: "10px 12px", fontFamily: "inherit" };
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (

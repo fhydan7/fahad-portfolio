@@ -14,12 +14,12 @@ export default function ManagementSimulationPage() {
 
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 24px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Management Simulation</div>
         <h1 style={{ fontSize: 32 }}>How I&apos;d approach six common business problems</h1>
         <p className="lede" style={{ marginTop: 10 }}>Pick a scenario to see the problem, the data I&apos;d pull, the analysis, and the recommendation.</p>
       </div>
-      <section className="wrap" style={{ padding: "32px 0 90px", display: "grid", gridTemplateColumns: "260px 1fr", gap: 32 }}>
+      <section className="wrap" style={{ paddingTop: 32, paddingBottom: 90, display: "grid", gridTemplateColumns: "260px 1fr", gap: 32 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {simulationScenarios.map((s) => (
             <button

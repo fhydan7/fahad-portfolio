@@ -25,7 +25,7 @@ function GaugeRow({ kpis }: { kpis: KpiCardData[] }) {
   if (!gauges.length) return <div style={kpiRow}>{kpis.map((k) => <KpiCard key={k.id} kpi={k} />)}</div>;
   return (
     <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 14, alignItems: "stretch" }}>
-      <div className="card" style={{ display: "flex", gap: 18, flexWrap: "wrap", justifyContent: "space-around", flex: "1 1 340px" }}>
+      <div className="card" style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: 18, flexWrap: "wrap", justifyContent: "space-around", flex: "1 1 340px" }}>
         {gauges.map((k) => (
           <GaugeChart key={k.id} label={k.label} value={k.value} unit="%" size={100} />
         ))}

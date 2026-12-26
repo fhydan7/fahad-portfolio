@@ -5,15 +5,15 @@ export const metadata = { title: "Career" };
 export default function CareerPage() {
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 32px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Career Journey</div>
         <h1 style={{ fontSize: 34 }}>Roles, responsibilities, and the problems behind them</h1>
       </div>
-      <section className="wrap" style={{ padding: "48px 0 90px" }}>
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 90 }}>
         <div style={{ borderLeft: "1px solid var(--border)", marginLeft: 6 }}>
           {timeline.map((t, i) => (
             <div key={i} style={{ position: "relative", padding: "0 0 48px 32px" }}>
-              <span style={{ position: "absolute", left: -37, top: 4, width: 9, height: 9, borderRadius: "50%", background: "var(--accent)", border: "2px solid var(--bg)" }} />
+              <span style={{ position: "absolute", left: -5, top: 4, width: 9, height: 9, borderRadius: "50%", background: "var(--accent)", boxShadow: "0 0 0 5px var(--accent-soft)" }} />
               <div className="mono" style={{ fontSize: 12, color: "var(--text-faint)" }}>{t.period}{t.location ? ` · ${t.location}` : ""}</div>
               <h2 style={{ fontSize: 20, fontWeight: 600, marginTop: 4 }}>{t.title}</h2>
               <div style={{ color: "var(--accent)", fontSize: 14, marginBottom: 12 }}>{t.org}</div>

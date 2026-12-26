@@ -6,7 +6,7 @@ export const metadata = { title: "Industry Use Cases" };
 export default function UseCasesPage() {
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 24px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Industry Use Cases</div>
         <h1 style={{ fontSize: 34 }}>Applying the same thinking across ten Saudi industries</h1>
         <p className="lede" style={{ marginTop: 12 }}>
@@ -16,7 +16,7 @@ export default function UseCasesPage() {
           findings below are hypothetical, written to demonstrate analytical approach, not to report actual results.
         </p>
       </div>
-      <section className="wrap" style={{ padding: "40px 0 90px" }}>
+      <section className="wrap" style={{ paddingTop: 40, paddingBottom: 90 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 18 }}>
           {useCases.map((u) => (
             <Link key={u.slug} href={`/use-cases/${u.slug}`} className="card">

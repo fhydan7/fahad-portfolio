@@ -26,7 +26,7 @@ export function DashboardHeader({
           {open ? <ChevronUp size={12} /> : <ChevronDown size={12} />} Technical
         </button>
         {open && (
-          <div className="card" style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, width: 380, zIndex: 20, gap: 8 }}>
+          <div className="card card-solid" style={{ position: "absolute", top: "calc(100% + 8px)", right: 0, width: 380, maxWidth: "calc(100vw - 40px)", zIndex: 20, gap: 8 }}>
             <div style={{ fontSize: 11, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{description}</div>
             <pre className="mono" style={{ fontSize: 11, color: "var(--text-dim)", overflowX: "auto", whiteSpace: "pre-wrap", margin: 0 }}>{sql}</pre>
             <p style={{ fontSize: 12, color: "var(--text-dim)", margin: 0 }}>{technicalNotes}</p>

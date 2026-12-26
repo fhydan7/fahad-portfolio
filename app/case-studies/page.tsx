@@ -6,11 +6,11 @@ export const metadata = { title: "Case Studies" };
 export default function CaseStudiesPage() {
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 32px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Case Studies</div>
         <h1 style={{ fontSize: 34 }}>From business question to measured outcome</h1>
       </div>
-      <section className="wrap" style={{ padding: "48px 0 90px", display: "grid", gap: 18 }}>
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 90, display: "grid", gap: 18 }}>
         {caseStudies.map((c) => (
           <Link key={c.slug} href={`/case-studies/${c.slug}`} className="card">
             <h3 style={{ fontSize: 18, fontWeight: 600 }}>{c.title}</h3>

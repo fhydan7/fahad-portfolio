@@ -8,7 +8,7 @@ export default function TechnicalPortfolioPage() {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 24px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Technical Portfolio</div>
         <h1 style={{ fontSize: 32 }}>Behind the Dashboard</h1>
         <p className="lede" style={{ marginTop: 10 }}>The data model, KPI logic, and technology behind every dashboard in the Dashboard Lab.</p>
@@ -16,7 +16,7 @@ export default function TechnicalPortfolioPage() {
           {profile.techStack.map((t) => <span key={t} className="tag">{t}</span>)}
         </div>
       </div>
-      <section className="wrap" style={{ padding: "32px 0 90px", display: "grid", gap: 12 }}>
+      <section className="wrap" style={{ paddingTop: 32, paddingBottom: 90, display: "grid", gap: 12 }}>
         {dashboardConfigs.map((d) => {
           const isOpen = open === d.slug;
           return (

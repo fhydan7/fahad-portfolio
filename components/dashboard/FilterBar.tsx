@@ -5,8 +5,8 @@ import { ALL, defaultFilters } from "@/lib/data/filters";
 import { dimDate, dimLocation, dimBusinessLine, dimService, dimDepartment } from "@/lib/data/dimensions";
 
 const selectStyle: React.CSSProperties = {
-  background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 2,
-  color: "var(--text)", fontSize: 11.5, padding: "5px 8px", fontFamily: "var(--font-plex-sans)",
+  background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 10,
+  color: "var(--text)", fontSize: 11.5, padding: "5px 8px", fontFamily: "inherit",
 };
 
 export function FilterBar() {

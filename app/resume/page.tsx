@@ -9,10 +9,10 @@ export const metadata = { title: "Resume" };
 export default function ResumePage() {
   return (
     <>
-      <div className="wrap resume-noprint" style={{ padding: "32px 0 0", display: "flex", justifyContent: "flex-end" }}>
+      <div className="wrap resume-noprint" style={{ paddingTop: 32, paddingBottom: 0, display: "flex", justifyContent: "flex-end" }}>
         <PrintButton />
       </div>
-      <section className="wrap" style={{ padding: "24px 0 90px", maxWidth: 760 }}>
+      <section className="wrap" style={{ paddingTop: 24, paddingBottom: 90, maxWidth: 824 }}>
         <h1 style={{ fontSize: 28 }}>{profile.name}</h1>
         <p style={{ color: "var(--text-dim)", fontSize: 14 }}>{profile.role} · {profile.org} ({profile.orgNote}) · {profile.location}</p>
         <p style={{ color: "var(--text-faint)", fontSize: 12.5, marginTop: 4 }}>

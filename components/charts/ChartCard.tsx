@@ -4,7 +4,7 @@ import {
   FunnelChart, Funnel, LabelList, Cell,
 } from "recharts";
 
-const COLORS = ["#2f8fe0", "#2bb39a", "#8d9bb0", "#e3a63f", "#e0675f"];
+const COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)"];
 
 function ChartShell({ title, meaning, height = 200, children }: { title: string; meaning?: string; height?: number; children: React.ReactNode }) {
   return (
@@ -16,7 +16,7 @@ function ChartShell({ title, meaning, height = 200, children }: { title: string;
   );
 }
 
-const tooltipStyle = { background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 3, fontSize: 12.5, color: "var(--text)" };
+const tooltipStyle = { background: "var(--solid)", border: "1px solid var(--border)", borderRadius: 14, fontSize: 12.5, color: "var(--text)" };
 
 export function TrendChartCard({
   title, meaning, data, series, height,
@@ -28,7 +28,7 @@ export function TrendChartCard({
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
           <XAxis dataKey="x" tick={{ fill: "var(--text-faint)", fontSize: 11 }} />
           <YAxis tick={{ fill: "var(--text-faint)", fontSize: 11 }} />
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--track)", stroke: "var(--border)" }} />
           {series.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
           {series.map((s, i) => (
             <Line key={s} type="monotone" dataKey={s} stroke={COLORS[i % COLORS.length]} strokeWidth={2} dot={false} />
@@ -58,10 +58,10 @@ export function BarComparisonChart({
               <YAxis tick={{ fill: "var(--text-faint)", fontSize: 11 }} />
             </>
           )}
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--track)", stroke: "var(--border)" }} />
           {series.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
           {series.map((s, i) => (
-            <Bar key={s} dataKey={s} fill={COLORS[i % COLORS.length]} radius={[2, 2, 0, 0]} />
+            <Bar key={s} dataKey={s} fill={COLORS[i % COLORS.length]} radius={layout === "horizontal" ? [0, 4, 4, 0] : [4, 4, 0, 0]} />
           ))}
         </BarChart>
       </ResponsiveContainer>
@@ -73,11 +73,11 @@ export function FunnelChartCard({ title, meaning, data, height }: { title: strin
   return (
     <ChartShell title={title} meaning={meaning} height={height}>
       <ResponsiveContainer>
-        <FunnelChart>
-          <Tooltip contentStyle={tooltipStyle} />
+        <FunnelChart margin={{ top: 4, right: 96, left: 4, bottom: 4 }}>
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--track)", stroke: "var(--border)" }} />
           <Funnel dataKey="value" data={data} isAnimationActive={false}>
             <LabelList position="right" dataKey="name" fill="var(--text-dim)" fontSize={12} />
-            <LabelList position="center" dataKey="value" fill="#161207" fontSize={12} />
+            <LabelList position="center" dataKey="value" fill="var(--on-chart)" fontSize={12} />
             {data.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
           </Funnel>
         </FunnelChart>

@@ -6,11 +6,11 @@ export const metadata = { title: "Projects" };
 export default function ProjectsPage() {
   return (
     <>
-      <div className="wrap" style={{ padding: "48px 0 32px", borderBottom: "1px solid var(--border)" }}>
+      <div className="wrap" style={{ paddingTop: 48, paddingBottom: 32, borderBottom: "1px solid var(--border)" }}>
         <div className="eyebrow">Project Portfolio</div>
         <h1 style={{ fontSize: 34 }}>Work, structured the way it was actually done</h1>
       </div>
-      <section className="wrap" style={{ padding: "48px 0 90px" }}>
+      <section className="wrap" style={{ paddingTop: 48, paddingBottom: 90 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 18 }}>
           {projects.map((p) => (
             <Link key={p.slug} href={`/projects/${p.slug}`} className="card">
