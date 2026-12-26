@@ -1,3 +1,4 @@
+import { Portrait } from "@/components/ui/Portrait";
 import { profile } from "@/lib/content/profile";
 
 export const metadata = { title: "About Me" };
@@ -12,24 +13,25 @@ export default function AboutPage() {
       <section className="wrap" style={{ paddingTop: 48, paddingBottom: 48, display: "grid", gridTemplateColumns: "2fr 1fr", gap: 48, alignItems: "start" }}>
         <div>
           <Block title="Professional Summary">
-            <p>I work at the intersection of data analytics, business intelligence, and performance dashboard development — currently as {profile.role} at {profile.org} ({profile.orgNote}), based in {profile.location}.</p>
-            <p>My background combines a master&apos;s degree in information technology specializing in business analytics with hands-on experience in data analysis, BI reporting, and dashboard development using Power BI, SQL, Excel, and R.</p>
+            <p>I am a {profile.role} in the {profile.office} at {profile.org}, based in {profile.location}. I turn fragmented operational, clinical and revenue data into one clear view that leaders can act on.</p>
+            <p>I hold a Master of Information Technology in Business Analytics, with Distinction, and work with Power BI, SQL, DAX, Python and R.</p>
           </Block>
           <Block title="What I Do">
-            <p>I conduct in-depth data analysis to identify trends, patterns, and process-improvement opportunities, and design interactive dashboards that give business units a consistent, timely view of performance.</p>
+            <p>I provide strategic KPI tracking, performance analysis and decision support to executive leadership, build KPI libraries aligned to the Balanced Scorecard, and develop predictive models for demand forecasting, no-show risk and billing anomaly detection.</p>
           </Block>
           <Block title="How I Work">
             <p>I partner with cross-functional teams to define KPIs and track business performance, and treat data validation and quality checks as a standing step before any number reaches a dashboard or a stakeholder.</p>
           </Block>
           <Block title="Industry Experience">
-            <p>Healthcare analytics delivered across multiple business lines at a healthcare group in Saudi Arabia.</p>
+            <p>Healthcare analytics across primary care, home health care and digital services at a healthcare group in Saudi Arabia.</p>
           </Block>
           <Block title="Professional Interests">
-            <p>Applied AI in business intelligence — I published a 2024 journal article on the impact of conversational AI on business intelligence — alongside dashboard development and KPI-driven performance management.</p>
+            <p>Applied AI in business intelligence — I published a 2024 journal article on the impact of conversational AI on business intelligence — alongside KPI governance and strategy analytics.</p>
           </Block>
         </div>
         <div style={{ display: "grid", gap: 16 }}>
           <div className="side-card">
+            <div style={{ marginBottom: 18 }}><Portrait size={168} preload /></div>
             <h4>At a Glance</h4>
             <div className="side-row"><span>Role</span><span>{profile.role}</span></div>
             <div className="side-row"><span>Organization</span><span>{profile.org}</span></div>

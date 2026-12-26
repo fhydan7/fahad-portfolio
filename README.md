@@ -13,7 +13,7 @@ npm run lint    # ESLint (clean as of this delivery)
 ```
 
 Requires normal internet access on first build/dev run, because `app/layout.tsx` loads
-Fraunces / IBM Plex Sans / IBM Plex Mono from Google Fonts via `next/font/google`. If you
+Alexandria / IBM Plex Mono from Google Fonts via `next/font/google`. If you
 build in a network-restricted environment (e.g. a sandboxed CI runner with no access to
 `fonts.googleapis.com`), the build will fail on font fetch only — every other route,
 component, and type in this project compiles and type-checks cleanly (verified repeatedly

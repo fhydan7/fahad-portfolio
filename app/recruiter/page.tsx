@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ProjectCard } from "@/components/ui/ProjectCard";
+import { Portrait } from "@/components/ui/Portrait";
 import { profile, whyHireMe } from "@/lib/content/profile";
 import { projects } from "@/lib/content/projects";
 
@@ -8,6 +10,7 @@ export default function RecruiterPage() {
   return (
     <>
       <div className="wrap" style={{ paddingTop: 48, paddingBottom: 24, borderBottom: "1px solid var(--border)" }}>
+        <div style={{ marginBottom: 20 }}><Portrait size={112} preload /></div>
         <div className="eyebrow">For Recruiters &amp; Hiring Managers</div>
         <h1 style={{ fontSize: 32 }}>{profile.role} — Data, Strategy &amp; Performance Management</h1>
         <p className="lede" style={{ marginTop: 14 }}>{profile.subhead}</p>
@@ -26,14 +29,14 @@ export default function RecruiterPage() {
           <h2 style={{ fontSize: 20, marginBottom: 16 }}>Top Projects</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
             {projects.slice(0, 4).map((p) => (
-              <Link key={p.slug} href={`/projects/${p.slug}`} className="card">
+              <ProjectCard key={p.slug} project={p}>
                 <span className="card-tag">{p.category}</span>
                 <h3 style={{ fontSize: 15, fontWeight: 600 }}>{p.title}</h3>
                 <p style={{ fontSize: 12.5, color: "var(--text-dim)" }}>{p.summary}</p>
                 <div style={{ marginTop: "auto", paddingTop: 8, borderTop: "1px solid var(--border)", fontSize: 12 }}>
                   <span className={`status-dot ${p.status}`} />{p.statusLabel}
                 </div>
-              </Link>
+              </ProjectCard>
             ))}
           </div>
         </div>

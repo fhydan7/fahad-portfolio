@@ -17,7 +17,7 @@ export default function CareerPage() {
               <div className="mono" style={{ fontSize: 12, color: "var(--text-faint)" }}>{t.period}{t.location ? ` · ${t.location}` : ""}</div>
               <h2 style={{ fontSize: 20, fontWeight: 600, marginTop: 4 }}>{t.title}</h2>
               <div style={{ color: "var(--accent)", fontSize: 14, marginBottom: 12 }}>{t.org}</div>
-              <p style={{ color: "var(--text-dim)", fontSize: 14, maxWidth: 660, marginBottom: 14 }}>{t.summary}</p>
+              {t.summary && <p style={{ color: "var(--text-dim)", fontSize: 14, maxWidth: 660, marginBottom: 14 }}>{t.summary}</p>}
               {t.responsibilities.length > 0 && (
                 <div className="card" style={{ maxWidth: 660 }}>
                   <div style={{ fontSize: 12, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>Responsibilities & Projects</div>

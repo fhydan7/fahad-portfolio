@@ -175,7 +175,7 @@ a.card:active { --lift: 0px; transition-duration: .08s; }
 .side-card h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-faint); margin-bottom: 12px; }
 .side-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--border); gap: 12px; }
 .side-row:last-child { border-bottom: none; }
-.side-row span:first-child { color: var(--text-dim); }
+.side-row span:first-child { color: var(--text-dim); flex-shrink: 0; }
 .side-row span:last-child { font-size: 12.5px; text-align: right; }
 
 .skeleton {
@@ -314,6 +314,9 @@ table.data-table { display: block; overflow-x: auto; }
 
 .hero { padding: 64px 0 48px; }
 .hero-title { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.18; margin-top: 22px; max-width: 660px; }
+.hero-id { display: flex; align-items: center; gap: 18px; }
+.hero-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.portrait { display: block; border-radius: 34px; corner-shape: squircle; object-fit: cover; border: 1px solid var(--glass-border); box-shadow: 0 0 0 4px var(--accent-soft), 0 18px 36px -18px rgba(0, 0, 0, 0.55); }
 .hl { color: var(--accent); }
 .cta-card { padding: 52px 28px; align-items: center; text-align: center; gap: 16px; border-radius: var(--radius); border-color: color-mix(in srgb, var(--lime) 45%, var(--glass-border)); --glass: linear-gradient(color-mix(in srgb, var(--lime) 12%, transparent), color-mix(in srgb, var(--lime) 12%, transparent)); }
 :root:not(.dark) .cta-card { --glass: linear-gradient(color-mix(in srgb, var(--lime) 40%, #fff), color-mix(in srgb, var(--lime) 26%, #fff)); }

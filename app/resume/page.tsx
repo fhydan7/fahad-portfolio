@@ -14,7 +14,7 @@ export default function ResumePage() {
       </div>
       <section className="wrap" style={{ paddingTop: 24, paddingBottom: 90, maxWidth: 824 }}>
         <h1 style={{ fontSize: 28 }}>{profile.name}</h1>
-        <p style={{ color: "var(--text-dim)", fontSize: 14 }}>{profile.role} · {profile.org} ({profile.orgNote}) · {profile.location}</p>
+        <p style={{ color: "var(--text-dim)", fontSize: 14 }}>{profile.role} · {profile.office}, {profile.org} · {profile.location}</p>
         <p style={{ color: "var(--text-faint)", fontSize: 12.5, marginTop: 4 }}>
           <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>LinkedIn</a>
           {" · "}<a href={`mailto:${profile.contact.email}`} style={{ color: "var(--accent)" }}>{profile.contact.email}</a>
@@ -57,7 +57,7 @@ export default function ResumePage() {
 
         <ResumeSection title="Skills">
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {expertiseMatrix.flatMap((c) => c.skills.map((s) => s.name)).map((s) => <span key={s} className="tag">{s}</span>)}
+            {[...new Set(expertiseMatrix.flatMap((c) => c.skills.map((s) => s.name)))].map((s) => <span key={s} className="tag">{s}</span>)}
           </div>
         </ResumeSection>
 

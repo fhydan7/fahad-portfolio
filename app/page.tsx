@@ -1,16 +1,18 @@
 import Link from "next/link";
+import { ProjectCard } from "@/components/ui/ProjectCard";
+import { Portrait } from "@/components/ui/Portrait";
 import { profile, timeline } from "@/lib/content/profile";
 import { projects } from "@/lib/content/projects";
 import { useCases } from "@/lib/content/useCases";
 import { dashboardConfigs } from "@/lib/content/dashboardConfigs";
 
 const results = [
-  { num: "20%", title: "Higher operational efficiency", desc: "Found the trends and process gaps that were costing time, then fixed them with data." },
-  { num: "30%", title: "Faster reporting", desc: "Replaced manual reports with interactive Power BI dashboards across 5 business units." },
-  { num: "40%", title: "Fewer data errors", desc: "Built validation and quality checks so leadership can trust every number it sees." },
-  { num: "25%", title: "Faster, more accurate reports", desc: "Used SQL and advanced Excel to process datasets of more than 2 million records." },
-  { num: "12", title: "Projects delivered", desc: "Turned analysis into clear reports and dashboards that stakeholders acted on." },
-  { num: "6", title: "Core KPIs owned", desc: "Defined and tracked revenue growth, cost reduction and customer retention with cross-functional teams." },
+  { num: "30%", title: "Less reporting time", desc: "Designed Power BI dashboards for 5 business units." },
+  { num: "40%", title: "Fewer data errors", desc: "Introduced validation and quality checks before numbers reach a report." },
+  { num: "80%", title: "Better query performance", desc: "Redesigned a complex insurance claims query." },
+  { num: "20%", title: "Higher operational efficiency", desc: "Analyzed trends and process improvement opportunities." },
+  { num: "62", title: "KPIs in one dictionary", desc: "Built with governance standards, alongside KPI libraries aligned to the Balanced Scorecard." },
+  { num: "12", title: "Project implementations", desc: "Presented findings that contributed to implementation, with cross-functional teams." },
 ];
 
 const value = [
@@ -20,10 +22,11 @@ const value = [
 ];
 
 const skills = [
-  { group: "BI & Reporting", items: ["Power BI", "Interactive dashboards", "KPI design", "Executive reporting"] },
-  { group: "Data & Analytics", items: ["SQL", "Advanced Excel", "R", "Data validation & quality"] },
-  { group: "Business", items: ["Requirements gathering", "Stakeholder presentations", "Performance management", "Healthcare analytics"] },
-  { group: "Also", items: ["Java (OOP)", "Web design", "Project management tools", "Arabic & English (fluent)"] },
+  { group: "Data & programming", items: ["SQL & PL/SQL", "DAX", "Python", "R", "Statistical analysis", "Predictive modeling"] },
+  { group: "Tools & databases", items: ["Microsoft Power BI", "Microsoft Excel (advanced)", "Oracle Database", "MongoDB"] },
+  { group: "Business intelligence", items: ["Dashboard development", "KPI governance", "Balanced Scorecard", "Board reporting"] },
+  { group: "Data management", items: ["Data warehousing", "ETL", "Data quality & validation"] },
+  { group: "Strategy & sector", items: ["Strategic analysis (SWOT, Ansoff)", "Healthcare, revenue & operational analytics", "Digital transformation", "Stakeholder management", "Saudi regulations (NPHIES, CBAHI)"] },
 ];
 
 export default function Home() {
@@ -34,12 +37,18 @@ export default function Home() {
       <section className="hero">
         <div className="wrap" style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
-            <span className="badge-open rise">Open to new opportunities</span>
+            <div className="hero-id rise">
+              <Portrait size={112} preload />
+              <div>
+                <div className="hero-name">{profile.name}</div>
+                <span className="badge-open">Open to new opportunities</span>
+              </div>
+            </div>
             <h1 className="hero-title rise">
               I turn complex data into <span className="hl">decisions</span> leaders act on.
             </h1>
             <p className="lede rise" style={{ marginTop: 20, fontSize: 17, maxWidth: 600 }}>
-              Senior Data Analyst at {profile.org}, {profile.orgNote}, a healthcare group in Riyadh. I build Power BI dashboards, KPI frameworks and data pipelines that cut reporting time by 30% and data errors by 40%.
+              Senior Data Analyst in the {profile.office} at {profile.org}, a healthcare group in Riyadh. I turn fragmented operational, clinical and revenue data into one clear view that leaders can act on.
             </p>
             <div className="rise" style={{ display: "flex", gap: 12, marginTop: 30, flexWrap: "wrap" }}>
               <a href={profile.contact.cv} download className="btn btn-primary">Download CV</a>
@@ -47,13 +56,13 @@ export default function Home() {
               <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">LinkedIn</a>
             </div>
             <div className="rise" style={{ display: "flex", gap: 8, marginTop: 28, flexWrap: "wrap" }}>
-              {["Power BI", "SQL", "R", "Advanced Excel", "KPI Design", "Healthcare Analytics"].map((t) => <span key={t} className="tag">{t}</span>)}
+              {["Power BI", "SQL", "Python", "KPI Governance", "Strategy Analytics", "Healthcare Analytics"].map((t) => <span key={t} className="tag">{t}</span>)}
             </div>
           </div>
           <div className="card rise" style={{ padding: 28, gap: 22 }}>
             <div style={{ fontSize: 12, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Results at a glance</div>
             <div className="stat-grid">
-              {[["30%", "faster reporting"], ["40%", "fewer data errors"], ["20%", "higher efficiency"], ["12", "projects delivered"]].map(([n, l]) => (
+              {[["30%", "less reporting time"], ["40%", "fewer data errors"], ["80%", "better query performance"], ["62", "KPIs documented"]].map(([n, l]) => (
                 <div key={l}><div className="stat-num">{n}</div><div style={{ fontSize: 13, color: "var(--text-dim)", marginTop: 6 }}>{l}</div></div>
               ))}
             </div>
@@ -67,7 +76,7 @@ export default function Home() {
       {/* RESULTS */}
       <section className="wrap section">
         <h2 className="section-title">Results I&apos;ve delivered</h2>
-        <p className="section-sub">Measured outcomes from my current role at Meena Health, not job descriptions.</p>
+        <p className="section-sub">Measured outcomes from my work at Meena Health, not job descriptions.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, marginTop: 32 }}>
           {results.map((r) => (
             <div key={r.title} className="card" style={{ gap: 8 }}>
@@ -120,7 +129,7 @@ export default function Home() {
       <section>
         <div className="wrap section">
           <h2 className="section-title">Skills</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18, marginTop: 28 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 16, marginTop: 28 }}>
             {skills.map((g) => (
               <div key={g.group} className="card" style={{ gap: 0 }}>
                 <div style={{ fontSize: 12, color: "var(--text-faint)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 12 }}>{g.group}</div>
@@ -194,11 +203,11 @@ export default function Home() {
             <h2 className="section-title" style={{ marginBottom: 20 }}>Selected projects</h2>
             <div style={{ display: "grid", gap: 14 }}>
               {projects.map((p) => (
-                <Link key={p.slug} href={`/projects/${p.slug}`} className="card" style={{ gap: 6 }}>
+                <ProjectCard key={p.slug} project={p} style={{ gap: 6 }}>
                   <span className="card-tag">{p.category}</span>
                   <div style={{ fontWeight: 600 }}>{p.title}</div>
                   <p style={{ fontSize: 13.5, color: "var(--text-dim)" }}>{p.summary}</p>
-                </Link>
+                </ProjectCard>
               ))}
             </div>
           </div>

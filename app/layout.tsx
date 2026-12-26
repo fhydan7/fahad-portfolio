@@ -14,19 +14,19 @@ const themeScript = `try{if(localStorage.getItem("theme-choice")==="light")docum
 export const metadata: Metadata = {
   metadataBase: new URL("https://fahad-portfolio-roan.vercel.app"),
   title: {
-    default: "Fahad Dahish — Senior Data Analyst | Power BI, SQL, Healthcare Analytics | Riyadh",
+    default: "Fahad Dahish — Senior Data Analyst | Healthcare Performance & Strategy Analytics | Riyadh",
     template: "%s · Fahad Dahish",
   },
   description:
-    "Senior Data Analyst in Riyadh. Power BI, SQL and R dashboards, KPI design and healthcare analytics: 30% faster reporting, 40% fewer data errors, 12 project implementations. Open to new opportunities.",
+    "Senior Data Analyst in a Strategic Management Office, Riyadh. Healthcare performance and strategy analytics, KPI governance and BI: 30% less reporting time, 40% fewer data errors, 80% better query performance. Open to new opportunities.",
   keywords: [
     "Senior Data Analyst", "Business Analyst", "Business Analytics", "Strategy Analyst", "Strategic Planning",
-    "Performance Management", "KPI Specialist", "Healthcare Analytics", "Business Intelligence", "Power BI",
+    "Performance Management", "KPI Governance", "Healthcare Analytics", "Business Intelligence", "Power BI",
     "SQL", "Data Visualization", "Saudi Arabia",
   ],
   openGraph: {
     title: "Fahad Dahish — Senior Data Analyst",
-    description: "Power BI, SQL and R. 30% faster reporting, 40% fewer data errors, 12 project implementations. Riyadh, Saudi Arabia.",
+    description: "Healthcare performance and strategy analytics, KPI governance and BI. 30% less reporting time, 40% fewer data errors. Riyadh, Saudi Arabia.",
     type: "website",
   },
   robots: { index: true, follow: true },

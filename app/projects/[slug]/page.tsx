@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { projects } from "@/lib/content/projects";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.filter((p) => !p.confidential).map((p) => ({ slug: p.slug }));
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  if (!project) return notFound();
+  if (!project || project.confidential) return notFound();
 
   const rows: [string, string][] = [
     ["Business Context", project.businessContext],
